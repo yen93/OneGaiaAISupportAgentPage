@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gaia One | AI Email Support Agent</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* --- General Styling & Variables --- */
+        :root {
+            --primary-color: #6200EA;
+            --secondary-color: #7F39FB;
+            --dark-color: #2c3e50;
+            --light-color: #ffffff;
+            --gray-color: #f4f7f6;
+            --text-color: #555;
+            --shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            --border-radius: 12px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.7;
+            color: var(--text-color);
+            background-color: var(--light-color);
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 30px;
+        }
+
+        section {
+            padding: 80px 0;
+        }
+
+        h1, h2, h3 {
+            color: var(--dark-color);
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        h1 { font-size: 3.5rem; }
+        h2 { font-size: 2.5rem; text-align: center; }
+        h3 { font-size: 1.8rem; }
+        
+        p { margin-bottom: 20px; }
+
+        .btn {
+            display: inline-block;
+            padding: 15px 35px;
+            background: var(--primary-color);
+            color: var(--light-color);
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(98, 0, 234, 0.3);
+        }
+
+        .btn:hover {
+            background: var(--secondary-color);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(98, 0, 234, 0.4);
+        }
+
+        img.showcase-img {
+            max-width: 100%;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            border: 1px solid #eee;
+        }
+
+        /* --- Header & Navigation --- */
+        .header {
+            background: var(--light-color);
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+
+        .nav a {
+            color: var(--text-color);
+            text-decoration: none;
+            margin-left: 25px;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+        
+        .nav a:hover {
+            color: var(--primary-color);
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            padding: 100px 0;
+            background: var(--gray-color);
+            text-align: center;
+        }
+
+        .hero h1 {
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 20px auto 40px;
+        }
+
+        /* --- Features Section --- */
+        .features .feature {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+            margin-bottom: 80px;
+        }
+
+        .features .feature:last-child {
+            margin-bottom: 0;
+        }
+
+        .features .feature:nth-child(even) .feature-image {
+            order: 2;
+        }
+        
+        .feature-content .icon {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+
+        /* --- Tech Stack Section --- */
+        .tech-stack {
+            background-color: var(--gray-color);
+        }
+        
+        .tech-logos {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 50px;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+        
+        .tech-logo {
+            text-align: center;
+            font-weight: 600;
+            color: var(--dark-color);
+        }
+
+        .tech-logo svg {
+            width: 64px;
+            height: 64px;
+            margin-bottom: 10px;
+            fill: var(--text-color);
+        }
+        
+        /* --- CTA Section --- */
+        .cta {
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+            color: var(--light-color);
+            text-align: center;
+            border-radius: var(--border-radius);
+            padding: 60px 30px;
+        }
+        
+        .cta h2, .cta p {
+            color: var(--light-color);
+        }
+        
+        .cta-btn {
+            background: var(--light-color);
+            color: var(--primary-color);
+            box-shadow: none;
+        }
+        .cta-btn:hover {
+            background: #f0eaff;
+            color: var(--primary-color);
+            box-shadow: none;
+        }
+
+        /* --- Footer --- */
+        .footer {
+            background-color: var(--dark-color);
+            color: #ccc;
+            text-align: center;
+            padding: 30px 0;
+        }
+        .footer p { margin: 0; }
+
+        /* --- Responsive Design --- */
+        @media(max-width: 768px) {
+            h1 { font-size: 2.5rem; }
+            h2 { font-size: 2rem; }
+            
+            .features .feature {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            .features .feature:nth-child(even) .feature-image {
+                order: 0;
+            }
+            .feature-image {
+                margin-bottom: 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="container">
+            <a href="#" class="logo">Gaia One Agent</a>
+            <nav class="nav">
+                <a href="#features">Features</a>
+                <a href="#tech">Technology</a>
+                <a href="#contact">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <h1>Your AI-Powered Email Support Agent</h1>
+            <p>
+                Automate responses, gain valuable customer insights, and empower your support team with a smart, intuitive desktop solution built for efficiency.
+            </p>
+            <a href="#contact" class="btn">Request a Demo</a>
+        </div>
+    </section>
+
+    <section id="features" class="features">
+        <div class="container">
+            <h2>Transform Your Support Workflow</h2>
+            
+            <div class="feature">
+                <div class="feature-image">
+                    <img src="Images/emailHandling.png" alt="AI Email Handling Interface" class="showcase-img">
+                </div>
+                <div class="feature-content">
+                    <div class="icon">&#128233;</div>
+                    <h3>Intelligent Email Handling</h3>
+                    <p>
+                        Let AI take the first pass. Our agent reads incoming emails, understands intent, analyzes sentiment, and drafts accurate, context-aware responses in seconds. Your team just needs to review and send, saving countless hours and reducing manual effort.
+                    </p>
+                </div>
+            </div>
+
+            <div class="feature">
+                <div class="feature-content">
+                    <div class="icon">&#128202;</div>
+                    <h3>Actionable AI Insights</h3>
+                    <p>
+                        Go beyond simple replies. The agent aggregates data from customer emails to identify trends, highlight common issues, and track overall sentiment. Turn your support inbox into a valuable source of business intelligence and make data-driven decisions.
+                    </p>
+                </div>
+                <div class="feature-image">
+                    <img src="Images/Insights.png" alt="AI Insights Dashboard" class="showcase-img">
+                </div>
+            </div>
+
+            <div class="feature">
+                <div class="feature-image">
+                    <img src="Images/KB.png" alt="Knowledge Base Management" class="showcase-img">
+                </div>
+                <div class="feature-content">
+                    <div class="icon">&#128214;</div>
+                    <h3>Self-Managing Knowledge Base</h3>
+                    <p>
+                        Fuel your AI with your own business knowledge. Easily add, edit, and manage information in a centralized knowledge base. The AI uses this data to craft precise, consistent answers, ensuring your brand's voice is always perfect.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="tech" class="tech-stack">
+        <div class="container">
+            <h2>Built on a Robust & Modern Stack</h2>
+            <p style="text-align: center;">Leveraging enterprise-grade technology for unmatched performance and reliability.</p>
+            <div class="tech-logos">
+                <div class="tech-logo">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><path d="M256 32V51.2C329 66 384 128.2 384 208V226.8C353.4 221.3 320 224 288 234.7V208C288 172.7 259.3 144 224 144S160 172.7 160 208V304C160 339.3 188.7 368 224 368S288 339.3 288 304V285.3C320 274.7 353.4 277.3 384 282.8V304C384 383.8 329 446 256 460.8V480H352C369.7 480 384 465.7 384 448S369.7 416 352 416H320V384H352C369.7 384 384 369.7 384 352S369.7 320 352 320H320V288H352C369.7 288 384 273.7 384 256S369.7 224 352 224H320V192H352C369.7 192 384 177.7 384 160S369.7 128 352 128H320V96H352C369.7 96 384 81.7 384 64S369.7 32 352 32H256zM64 32C28.7 32 0 60.7 0 96V416C0 451.3 28.7 480 64 480H192V32H64z"/></svg>
+                    ASP.NET Core
+                </div>
+                 <div class="tech-logo">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><path d="M576 32H0V480H576V32zM384 288c0 6.6-5.4 12-12 12H192c-6.6 0-12-5.4-12-12V192c0-6.6 5.4-12 12-12H384V288z"/></svg>
+                    .NET 8 WPF
+                </div>
+                <div class="tech-logo">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><path d="M448 80v48c0 44.2-100.3 80-224 80S0 172.2 0 128V80C0 35.8 100.3 0 224 0S448 35.8 448 80zM393.2 214.7c20.8-7.4 39.9-16.9 54.8-28.6V288c0 44.2-100.3 80-224 80S0 332.2 0 288V186.1c14.9 11.8 34 21.2 54.8 28.6C99.1 229.3 158.2 240 224 240s124.9-10.7 169.2-25.3zM448 352v48c0 44.2-100.3 80-224 80S0 444.2 0 400V352c0-14.4 6.6-27.4 17.6-36.9C52.8 333.1 133.1 368 224 368s171.2-34.9 206.4-52.9C441.4 324.6 448 337.6 448 352z"/></svg>
+                    MS SQL Server
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <div class="container">
+             <div class="cta">
+                <h2>Ready to See It in Action?</h2>
+                <p>Schedule a personalized demo with our team and discover how Gaia One can revolutionize your customer support experience.</p>
+                <br/>
+                <p>Email us through:</p>
+                <a href="mailto:onegaia93@gmail.com" class="btn cta-btn">onegaia93@gmail.com</a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Gaia One Solutions. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
